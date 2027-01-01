@@ -83,4 +83,4 @@ Jade 的补丁模组（前置：Jade）。给 Jade 的高亮信息悬浮窗换�
 
 ## 许可
 
-本项目代码为 MIT（见 `neoforge.mods.toml` 的 `license` 字段）。项目不包含 Jade 的任何代码；Jade 本身以 CC-BY-NC-SA-4.0 发布，版权归 Snownee 所有。
+本项目代码为 MIT（见根目录 `LICENSE`，`neoforge.mods.toml` 的 `license` 字段同为 MIT）。项目不包含 Jade 的任何代码；Jade 本身以 CC-BY-NC-SA-4.0 发布，版权归 Snownee 所有。
