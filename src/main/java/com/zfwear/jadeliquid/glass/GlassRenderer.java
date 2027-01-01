@@ -41,6 +41,8 @@ public final class GlassRenderer {
 
     private static volatile boolean failed;
     private static volatile GlassTier ceiling = GlassTier.HIGH;
+    /** 最近一次真正尝试绘制玻璃的时间（纳秒），看门狗据此判断该不该累计慢帧。 */
+    private static volatile long lastDraw;
 
     private GlassRenderer() {
     }
@@ -55,6 +57,12 @@ public final class GlassRenderer {
             return configured;
         }
         return ceiling.ordinal() < configured.ordinal() ? ceiling : configured;
+    }
+
+    /** 最近一次真正尝试绘制玻璃是否发生在给定时间窗（纳秒）内。 */
+    public static boolean recentlyDrawn(long windowNanos) {
+        long t = lastDraw;
+        return t != 0L && System.nanoTime() - t <= windowNanos;
     }
 
     public static GlassTier ceiling() {
@@ -91,6 +99,7 @@ public final class GlassRenderer {
         GlassTier tier = p.blur ? configured : GlassTier.LITE;
         // 折射需要一张背景拷贝，而拷贝本身也用模糊着色器的降采样通道来做。
         ShaderInstance blur = GlassShaders.blur();
+        lastDraw = System.nanoTime();
         try {
             return draw0(g, x, y, w, h, alpha, p, hover, tier, blur, glass);
         } catch (Throwable t) {

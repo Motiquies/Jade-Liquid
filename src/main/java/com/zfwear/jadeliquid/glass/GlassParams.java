@@ -154,7 +154,7 @@ public final class GlassParams {
     public static final GlassParams ROOT = builder()
         .radius(3.0F).bevel(7.0F).ior(1.52F).dispersion(0.035F).refract(1.0F).magnify(0.03F)
         .specular(0.90F).shininess(60.0F).fresnel(0.55F).innerShadow(0.25F).rim(0.55F)
-        .tint(0.05F, 0.06F, 0.09F, 0.50F)
+        .tint(0.08F, 0.09F, 0.12F, 0.36F)
         .blur(true).shimmer(true)
         .build();
 
@@ -175,7 +175,7 @@ public final class GlassParams {
     public static final GlassParams GUI_PANEL = builder()
         .radius(3.0F).bevel(8.0F).ior(1.50F).dispersion(0.03F).refract(1.0F).magnify(0.02F)
         .specular(0.80F).shininess(60.0F).fresnel(0.50F).innerShadow(0.22F).rim(0.50F)
-        .tint(0.05F, 0.06F, 0.09F, 0.55F)
+        .tint(0.09F, 0.10F, 0.13F, 0.34F)
         .blur(true)
         .build();
 
