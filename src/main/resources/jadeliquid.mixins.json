@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8.7",
+  "package": "com.zfwear.jadeliquid.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ProgressStyleAccessor",
+    "ProgressElementMixin",
+    "HealthElementMixin",
+    "AbstractButtonMixin",
+    "AbstractSliderButtonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

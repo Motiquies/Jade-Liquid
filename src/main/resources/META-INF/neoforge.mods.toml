@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="jadeliquid"
+version="0.1.0"
+displayName="Jade Liquid"
+authors="Zfwear"
+displayTest="IGNORE_ALL_VERSION"
+description='''Jade 的补丁模组（前置：Jade，仅客户端）：启动时先检索本机是否装有 Jade，未安装则不注册任何内容。准星落到新目标后先延迟 120~180 毫秒再以弹簧动效入场，同类目标之间交叉淡化；面板换成实时区域磨砂的液态玻璃（圆角、边缘折射、高光描边、流光），进度条与血条改成液态玻璃管，Jade 配置界面玻璃化。延迟期间零绘制，玻璃只处理面板所在矩形，不做整屏后处理。'''
+
+[[mixins]]
+config="jadeliquid.mixins.json"
+
+[[dependencies.jadeliquid]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.jadeliquid]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,21.2.0)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.jadeliquid]]
+modId="jade"
+type="required"
+versionRange="[15.10.0,)"
+ordering="AFTER"
+side="CLIENT"

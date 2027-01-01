@@ -1,0 +1,19 @@
+{
+  "vertex": "jadeliquid_blur",
+  "fragment": "jadeliquid_blur",
+  "samplers": [
+    { "name": "Sampler0" }
+  ],
+  "uniforms": [
+    { "name": "Mode", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "UvMinX", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "UvMinY", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "UvSizeX", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "UvSizeY", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "TexelX", "type": "float", "count": 1, "values": [0.001] },
+    { "name": "TexelY", "type": "float", "count": 1, "values": [0.001] },
+    { "name": "DirX", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "DirY", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Step", "type": "float", "count": 1, "values": [1.0] }
+  ]
+}
