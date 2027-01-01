@@ -13,6 +13,8 @@ public final class JadeLiquidConfig {
     public static final ModConfigSpec.BooleanValue REFRACTION;
     public static final ModConfigSpec.BooleanValue SHIMMER;
     public static final ModConfigSpec.DoubleValue FROST;
+    public static final ModConfigSpec.DoubleValue CORNER_RADIUS;
+    public static final ModConfigSpec.DoubleValue BEVEL_WIDTH;
     public static final ModConfigSpec.BooleanValue MODERNUI_BLUR_LINK;
 
     public static final ModConfigSpec.IntValue DELAY_MS;
@@ -48,6 +50,10 @@ public final class JadeLiquidConfig {
             .defineInRange("frost", 0.28D, 0.0D, 1.0D);
         MODERNUI_BLUR_LINK = b.comment("界面里检测到 ModernUI 已对背景做过整屏模糊时，自动把磨砂量降到 35%")
             .define("modernUiBlurLink", true);
+        CORNER_RADIUS = b.comment("面板圆角半径（GUI 像素）；调小更方正")
+            .defineInRange("cornerRadius", 3.0D, 0.0D, 10.0D);
+        BEVEL_WIDTH = b.comment("边缘斜面宽度（GUI 像素）：越大透镜感越强、边缘越圆润")
+            .defineInRange("bevelWidth", 7.0D, 2.0D, 20.0D);
         b.pop();
 
         b.comment("延迟与出入场动效").push("motion");

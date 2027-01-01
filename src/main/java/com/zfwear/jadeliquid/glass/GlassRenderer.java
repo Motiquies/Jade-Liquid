@@ -241,13 +241,13 @@ public final class GlassRenderer {
         set(glass, "RegionSizeY", (rMaxY - rMinY) / fbH);
         set(glass, "TexScaleX", texScaleX);
         set(glass, "TexScaleY", texScaleY);
-        set(glass, "Radius", p.radius * pxScale);
+        set(glass, "Radius", JadeLiquidConfig.CORNER_RADIUS.get().floatValue() * pxScale);
         set(glass, "PxScale", pxScale);
         set(glass, "TexOn", copied ? 1.0F : 0.0F);
         // 磨砂量只在真的做过模糊拷贝时才有意义；界面里若 ModernUI 已模糊过背景，再降一档。
         set(glass, "Frost", blurred ? frost(mc) : 0.0F);
         set(glass, "Refract", JadeLiquidConfig.REFRACTION.get() ? p.refract : 0.0F);
-        set(glass, "Bevel", p.bevel);
+        set(glass, "Bevel", JadeLiquidConfig.BEVEL_WIDTH.get().floatValue());
         set(glass, "Ior", p.ior);
         set(glass, "Dispersion", p.dispersion);
         set(glass, "Magnify", p.magnify);

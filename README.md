@@ -48,6 +48,8 @@ Jade 的补丁模组（前置：Jade）。给 Jade 的高亮信息悬浮窗换�
 | glass.shimmer | true | 高档位的流光 |
 | glass.frost | 0.28 | 中心磨砂量 0~1，边缘始终通透 |
 | glass.modernUiBlurLink | true | 界面里 ModernUI 已模糊背景时，磨砂量自动降到 35% |
+| glass.cornerRadius | 3 | 面板圆角半径（GUI 像素），0~10 |
+| glass.bevelWidth | 7 | 边缘斜面宽度（GUI 像素），2~20；越大透镜感越强、边缘越圆润 |
 | motion.delayMs | 150 | 0~500，建议 120~180 |
 | motion.entrance / exit / crossfade | true | 入场 / 退场 / 交叉淡化 |
 | motion.adaptiveDelay | true | 自适应延迟 |
@@ -75,7 +77,7 @@ Jade 的补丁模组（前置：Jade）。给 Jade 的高亮信息悬浮窗换�
 
 - 贴图式进度条（例如熔炉箭头）和带 overlay 的进度样式保持原样，不改成液态。
 - 未知类型的 accessor 不做目标切换追踪，延迟只对首次出现生效。
-- 折射率、斜面宽度、色散强度是固定的材质参数（见 `GlassParams`），没有做成配置项。
+- 折射率与色散强度是固定的材质参数（见 `GlassParams`）；圆角半径与斜面宽度已做成配置项（`glass.cornerRadius`、`glass.bevelWidth`），渲染时统一取配置值。
 - ModernUI 的整屏模糊开关是用反射读 `icyllis.modernui.mc.BlurHandler` 的字段，没装 ModernUI 时视为未开启；只按总开关判断，没有区分 ModernUI 的屏幕黑名单。
 - 还没有在运行期做过完整验证：着色器加载、Mixin 应用、动效时序都只核对过源码与字节码。
 

@@ -21,6 +21,8 @@ public class JadeLiquidConfigScreen extends Screen {
     private static final int FOOTER = 36;
     private static final int[] DELAYS = {0, 60, 120, 150, 180, 250, 400};
     private static final int[] FROSTS = {0, 10, 20, 30, 40, 50, 60};
+    private static final int[] RADII = {0, 1, 2, 3, 4, 5, 6, 8};
+    private static final int[] BEVELS = {3, 5, 7, 9, 12, 16};
 
     private static final Component ON = Component.literal("开");
     private static final Component OFF = Component.literal("关");
@@ -53,6 +55,16 @@ public class JadeLiquidConfigScreen extends Screen {
         for (int d : DELAYS) {
             if (Math.abs(d - value) < Math.abs(best - value)) {
                 best = d;
+            }
+        }
+        return best;
+    }
+
+    private static int nearest(double value, int[] options) {
+        int best = options[0];
+        for (int o : options) {
+            if (Math.abs(o - value) < Math.abs(best - value)) {
+                best = o;
             }
         }
         return best;
@@ -110,6 +122,22 @@ public class JadeLiquidConfigScreen extends Screen {
         toggle(left, y, "配置界面玻璃化", () -> JadeLiquidConfig.GUI_GLASS.get(), v -> JadeLiquidConfig.GUI_GLASS.set(v));
         y += ROW_STEP;
         toggle(left, y, "按钮与滑块玻璃化", () -> JadeLiquidConfig.GUI_BUTTONS.get(), v -> JadeLiquidConfig.GUI_BUTTONS.set(v));
+        y += ROW_STEP;
+        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 像素"))
+            .withValues(java.util.Arrays.stream(RADII).boxed().toList())
+            .withInitialValue(nearest(JadeLiquidConfig.CORNER_RADIUS.get(), RADII))
+            .create(left, y, COL_W, ROW_H, Component.literal("面板圆角"), (button, value) -> {
+                JadeLiquidConfig.CORNER_RADIUS.set(value.doubleValue());
+                save();
+            }));
+        y += ROW_STEP;
+        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 像素"))
+            .withValues(java.util.Arrays.stream(BEVELS).boxed().toList())
+            .withInitialValue(nearest(JadeLiquidConfig.BEVEL_WIDTH.get(), BEVELS))
+            .create(left, y, COL_W, ROW_H, Component.literal("边缘斜面"), (button, value) -> {
+                JadeLiquidConfig.BEVEL_WIDTH.set(value.doubleValue());
+                save();
+            }));
 
         y = top;
         this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 毫秒"))
