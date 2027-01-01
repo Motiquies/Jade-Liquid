@@ -2,7 +2,8 @@
   "vertex": "jadeliquid_glass",
   "fragment": "jadeliquid_glass",
   "samplers": [
-    { "name": "Sampler0" }
+    { "name": "Sampler0" },
+    { "name": "Sampler1" }
   ],
   "uniforms": [
     { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ] },
@@ -34,6 +35,7 @@
     { "name": "LightX", "type": "float", "count": 1, "values": [-0.45] },
     { "name": "LightY", "type": "float", "count": 1, "values": [0.65] },
     { "name": "LightZ", "type": "float", "count": 1, "values": [0.62] },
+    { "name": "Frost", "type": "float", "count": 1, "values": [0.28] },
     { "name": "Alpha", "type": "float", "count": 1, "values": [1.0] },
     { "name": "Time", "type": "float", "count": 1, "values": [0.0] },
     { "name": "Shimmer", "type": "float", "count": 1, "values": [0.0] },

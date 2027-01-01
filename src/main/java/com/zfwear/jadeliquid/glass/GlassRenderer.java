@@ -141,7 +141,9 @@ public final class GlassRenderer {
         float rMaxY = Math.min(fbH, maxY + PAD_PX);
 
         int prevTex0 = RenderSystem.getShaderTexture(0);
+        int prevTex1 = RenderSystem.getShaderTexture(1);
         boolean copied = false;
+        boolean blurred = false;
         int sampleTex = 0;
         float texScaleX = 1.0F;
         float texScaleY = 1.0F;
@@ -202,6 +204,7 @@ public final class GlassRenderer {
                         sampleTex = GlassTargets.quarterBTex();
                         texScaleX = qu;
                         texScaleY = qv;
+                        blurred = true;
                     }
                 } finally {
                     GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, prevRead);
@@ -241,6 +244,8 @@ public final class GlassRenderer {
         set(glass, "Radius", p.radius * pxScale);
         set(glass, "PxScale", pxScale);
         set(glass, "TexOn", copied ? 1.0F : 0.0F);
+        // 磨砂量只在真的做过模糊拷贝时才有意义；界面里若 ModernUI 已模糊过背景，再降一档。
+        set(glass, "Frost", blurred ? frost(mc) : 0.0F);
         set(glass, "Refract", JadeLiquidConfig.REFRACTION.get() ? p.refract : 0.0F);
         set(glass, "Bevel", p.bevel);
         set(glass, "Ior", p.ior);
@@ -263,6 +268,7 @@ public final class GlassRenderer {
         set(glass, "TintAmt", p.tintAmt);
         // 没有背景拷贝时不能绑主画面：主画面正是当前的绘制目标，会形成 GL 反馈环，绑一张占位贴图。
         RenderSystem.setShaderTexture(0, copied ? sampleTex : GlassTargets.dummyTex());
+        RenderSystem.setShaderTexture(1, blurred ? GlassTargets.quarterBTex() : (copied ? sampleTex : GlassTargets.dummyTex()));
 
         Matrix4f pose = g.pose().last().pose();
         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
@@ -275,7 +281,41 @@ public final class GlassRenderer {
 
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.setShaderTexture(0, prevTex0);
+        RenderSystem.setShaderTexture(1, prevTex1);
         return true;
+    }
+
+    /** 中心磨砂量：配置值 × ModernUI 已模糊背景时的折减。 */
+    private static float frost(Minecraft mc) {
+        float base = JadeLiquidConfig.FROST.get().floatValue();
+        if (base <= 0.0F) {
+            return 0.0F;
+        }
+        if (JadeLiquidConfig.MODERNUI_BLUR_LINK.get() && mc.screen != null && ModernUiBlur.active()) {
+            return base * 0.35F;
+        }
+        return base;
+    }
+
+    /** 读取 ModernUI 的整屏模糊开关（可选依赖，用反射拿，缺失即视为未开启）。 */
+    private static final class ModernUiBlur {
+        private static final java.lang.reflect.Field EFFECT = field("sBlurEffect");
+
+        private static java.lang.reflect.Field field(String name) {
+            try {
+                return Class.forName("icyllis.modernui.mc.BlurHandler").getField(name);
+            } catch (Throwable ignored) {
+                return null;
+            }
+        }
+
+        static boolean active() {
+            try {
+                return EFFECT != null && EFFECT.getBoolean(null);
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
     }
 
     private static void bindTarget(int fbo, int w, int h) {

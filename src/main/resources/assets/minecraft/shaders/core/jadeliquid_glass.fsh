@@ -1,6 +1,8 @@
 #version 150
 
+// Sampler0：清晰拷贝（半分辨率降采样）；Sampler1：模糊拷贝（四分之一分辨率）。
 uniform sampler2D Sampler0;
+uniform sampler2D Sampler1;
 
 uniform float InvFbX;
 uniform float InvFbY;
@@ -29,6 +31,7 @@ uniform float InnerShadow;
 uniform float LightX;
 uniform float LightY;
 uniform float LightZ;
+uniform float Frost;
 uniform float Alpha;
 uniform float Time;
 uniform float Shimmer;
@@ -100,13 +103,18 @@ void main() {
         vec2 base = (pos - vec2(RegionMinX, RegionMinY)) * toTex;
         vec2 unit = vec2(InvFbX, InvFbY) * toTex;
         float thick = bevel * Refract;
-        // 三个通道用略微不同的折射率，边缘出现色散
-        vec2 oR = refractedOffset(I, N, max(Ior - Dispersion, 1.01)) * thick;
+        // 色散只出现在最陡的边缘，中心保持干净
+        float disp = Dispersion * pow(1.0 - t, 3.0);
+        vec2 oR = refractedOffset(I, N, max(Ior - disp, 1.01)) * thick;
         vec2 oG = refractedOffset(I, N, max(Ior, 1.01)) * thick;
-        vec2 oB = refractedOffset(I, N, Ior + Dispersion) * thick;
-        col.r = texture(Sampler0, clamp(base + oR * unit, 0.0, 1.0)).r;
-        col.g = texture(Sampler0, clamp(base + oG * unit, 0.0, 1.0)).g;
-        col.b = texture(Sampler0, clamp(base + oB * unit, 0.0, 1.0)).b;
+        vec2 oB = refractedOffset(I, N, Ior + disp) * thick;
+        vec3 sharp = vec3(
+            texture(Sampler0, clamp(base + oR * unit, 0.0, 1.0)).r,
+            texture(Sampler0, clamp(base + oG * unit, 0.0, 1.0)).g,
+            texture(Sampler0, clamp(base + oB * unit, 0.0, 1.0)).b);
+        // 边缘通透、中心磨砂：模糊拷贝按绿通道的折射位置取一次，与清晰拷贝混合。
+        vec3 soft = texture(Sampler1, clamp(base + oG * unit, 0.0, 1.0)).rgb;
+        col = mix(sharp, soft, Frost * smoothstep(0.0, 1.0, t));
         float l = dot(col, LUMA);
         col = mix(vec3(l), col, 1.10);
         col = mix(col, tint, TintAmt * mix(1.0, 0.72, smoothstep(0.30, 0.85, l)));
@@ -115,29 +123,35 @@ void main() {
     }
     col += vec3(0.012);
 
-    // 光照：左上受光
-    vec3 L = normalize(vec3(LightX, LightY, LightZ));
-    vec3 H = normalize(L + V);
-    float spec = pow(max(dot(N, H), 0.0), max(Shininess, 1.0)) * Specular;
-    float fres = pow(1.0 - max(dot(N, V), 0.0), 5.0) * Fresnel;
-    float lightDir = clamp(0.5 + 0.5 * dot(n2, normalize(vec2(-0.55, 0.83))), 0.0, 1.0);
-    float rimLine = 1.0 - smoothstep(0.0, 1.15 * PxScale, abs(d + 0.8 * PxScale));
+    // 光照：左上受光。lit 是该处边缘朝向受光侧的程度，back 是背光侧。
+    vec2 ld = normalize(vec2(LightX, LightY));
+    float lit = clamp(dot(n2, ld), 0.0, 1.0);
+    float lit2 = lit * lit;
+    float back = clamp(dot(n2, -ld), 0.0, 1.0);
+    float lift = 0.5 + 0.5 * clamp(LightZ, 0.0, 1.0);
 
-    col += vec3(spec);
-    col += vec3(fres) * mix(0.35, 1.0, lightDir);
-    col += vec3(rimLine * Rim * mix(0.16, 1.0, lightDir * lightDir));
-    col += vec3(edge * edge * 0.07 * (0.35 + 0.65 * lightDir));
+    // 受光侧宽光带：沿斜面从边缘向内衰减，强度随朝向平方变化（不是一圈均匀白边）
+    float band = 1.0 - smoothstep(0.0, bevel * 0.9, s);
+    col += vec3(band * lit2 * Specular * 0.55 * lift);
+    // 镜面细线：只在受光最强的转角出现，Shininess 越大越窄
+    float line = 1.0 - smoothstep(0.0, 1.4 * PxScale, abs(d + 1.0 * PxScale));
+    col += vec3(line * pow(lit, max(Shininess, 1.0) * 0.12) * Specular * 0.85 * lift);
+    // 背光侧边缘光：弱、偏冷
+    col += vec3(0.72, 0.84, 1.0) * (band * back * back * Rim * 0.22);
+    // 菲涅尔：整圈微弱
+    float fres = pow(1.0 - max(dot(N, V), 0.0), 5.0) * Fresnel;
+    col += vec3(fres) * (0.25 + 0.75 * lit);
 
     // 背光侧内阴影
-    float shade = (1.0 - smoothstep(0.0, bevel * 1.6, s)) * max(dot(n2, normalize(vec2(0.55, -0.83))), 0.0);
+    float shade = (1.0 - smoothstep(0.0, bevel * 1.6, s)) * back;
     col -= vec3(shade * InnerShadow);
 
     if (Shimmer > 0.5) {
         float along = p.x / max(b.x, 1.0) * 0.5 + 0.5;
         float down = 0.5 - p.y / max(b.y, 1.0) * 0.5;
         float diag = along * 0.82 + down * 0.18;
-        float band = 1.0 - smoothstep(0.0, 0.16, abs(diag - (fract(Time * 0.085) * 2.4 - 0.7)));
-        col += vec3(band * 0.075) * (0.3 + 0.7 * edge);
+        float band2 = 1.0 - smoothstep(0.0, 0.16, abs(diag - (fract(Time * 0.085) * 2.4 - 0.7)));
+        col += vec3(band2 * 0.075) * (0.3 + 0.7 * edge);
     }
 
     fragColor = vec4(clamp(col, 0.0, 1.0), mask * Alpha);

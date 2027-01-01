@@ -20,6 +20,7 @@ public class JadeLiquidConfigScreen extends Screen {
     private static final int HEADER = 34;
     private static final int FOOTER = 36;
     private static final int[] DELAYS = {0, 60, 120, 150, 180, 250, 400};
+    private static final int[] FROSTS = {0, 10, 20, 30, 40, 50, 60};
 
     private static final Component ON = Component.literal("开");
     private static final Component OFF = Component.literal("关");
@@ -36,7 +37,7 @@ public class JadeLiquidConfigScreen extends Screen {
     }
 
     public float panelH() {
-        return HEADER + 7 * ROW_STEP + FOOTER;
+        return HEADER + 9 * ROW_STEP + FOOTER;
     }
 
     public float panelX() {
@@ -52,6 +53,16 @@ public class JadeLiquidConfigScreen extends Screen {
         for (int d : DELAYS) {
             if (Math.abs(d - value) < Math.abs(best - value)) {
                 best = d;
+            }
+        }
+        return best;
+    }
+
+    private static int nearestFrost(double value) {
+        int best = FROSTS[0];
+        for (int f : FROSTS) {
+            if (Math.abs(f - value * 100.0D) < Math.abs(best - value * 100.0D)) {
+                best = f;
             }
         }
         return best;
@@ -120,6 +131,16 @@ public class JadeLiquidConfigScreen extends Screen {
         toggle(right, y, "液态进度条", () -> JadeLiquidConfig.LIQUID_PROGRESS.get(), v -> JadeLiquidConfig.LIQUID_PROGRESS.set(v));
         y += ROW_STEP;
         toggle(right, y, "液态血条", () -> JadeLiquidConfig.LIQUID_HEALTH.get(), v -> JadeLiquidConfig.LIQUID_HEALTH.set(v));
+        y += ROW_STEP;
+        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + "%"))
+            .withValues(java.util.Arrays.stream(FROSTS).boxed().toList())
+            .withInitialValue(nearestFrost(JadeLiquidConfig.FROST.get()))
+            .create(right, y, COL_W, ROW_H, Component.literal("中心磨砂"), (button, value) -> {
+                JadeLiquidConfig.FROST.set(value / 100.0D);
+                save();
+            }));
+        y += ROW_STEP;
+        toggle(right, y, "ModernUI 模糊联动", () -> JadeLiquidConfig.MODERNUI_BLUR_LINK.get(), v -> JadeLiquidConfig.MODERNUI_BLUR_LINK.set(v));
 
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
             .bounds(this.width / 2 - 50, (int) (panelY() + panelH()) - 28, 100, 20)
