@@ -1,6 +1,6 @@
 package com.zfwear.jadeliquid.mixin;
 
-import com.zfwear.jadeliquid.client.GuiGlass;
+import com.zfwear.jadeliquid.client.GuiFlow;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Jade 配置界面里的滑块：玻璃轨道加发光填充。 */
+/** Jade 配置界面里的滑块：同一套渐变底 + 细线轨道 + 青色填充。 */
 @Mixin(AbstractSliderButton.class)
 public abstract class AbstractSliderButtonMixin extends AbstractWidget {
     @Shadow
@@ -24,16 +24,16 @@ public abstract class AbstractSliderButtonMixin extends AbstractWidget {
 
     @Inject(method = "renderWidget", at = @At("HEAD"), cancellable = true)
     private void jl$renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        if (!GuiGlass.styleWidgets()) {
+        if (!GuiFlow.styleWidgets()) {
             return;
         }
         try {
             float hover = isHoveredOrFocused() ? 1.0F : 0.0F;
-            if (GuiGlass.drawSlider(g, getX(), getY(), getWidth(), getHeight(), value, hover, active, alpha, getMessage())) {
+            if (GuiFlow.drawSlider(g, getX(), getY(), getWidth(), getHeight(), value, hover, active, alpha, getMessage())) {
                 ci.cancel();
             }
         } catch (Throwable t) {
-            GuiGlass.fail(t);
+            GuiFlow.fail(t);
         }
     }
 }

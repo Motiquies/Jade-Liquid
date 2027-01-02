@@ -1,0 +1,30 @@
+{
+  "vertex": "jadeliquid_flow",
+  "fragment": "jadeliquid_flow",
+  "uniforms": [
+    { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ] },
+    { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ] },
+    { "name": "SizeX", "type": "float", "count": 1, "values": [100.0] },
+    { "name": "SizeY", "type": "float", "count": 1, "values": [40.0] },
+    { "name": "PxScale", "type": "float", "count": 1, "values": [2.0] },
+    { "name": "Radius", "type": "float", "count": 1, "values": [8.0] },
+    { "name": "Time", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Alpha", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Hover", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Band", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Edge", "type": "float", "count": 1, "values": [1.0] },
+    { "name": "Speed", "type": "float", "count": 1, "values": [110.0] },
+    { "name": "PaperR", "type": "float", "count": 1, "values": [0.99] },
+    { "name": "PaperG", "type": "float", "count": 1, "values": [0.99] },
+    { "name": "PaperB", "type": "float", "count": 1, "values": [0.99] },
+    { "name": "Paper2R", "type": "float", "count": 1, "values": [0.9] },
+    { "name": "Paper2G", "type": "float", "count": 1, "values": [0.96] },
+    { "name": "Paper2B", "type": "float", "count": 1, "values": [0.96] },
+    { "name": "LineR", "type": "float", "count": 1, "values": [0.72] },
+    { "name": "LineG", "type": "float", "count": 1, "values": [0.87] },
+    { "name": "LineB", "type": "float", "count": 1, "values": [0.88] },
+    { "name": "GlowR", "type": "float", "count": 1, "values": [0.27] },
+    { "name": "GlowG", "type": "float", "count": 1, "values": [0.88] },
+    { "name": "GlowB", "type": "float", "count": 1, "values": [0.88] }
+  ]
+}

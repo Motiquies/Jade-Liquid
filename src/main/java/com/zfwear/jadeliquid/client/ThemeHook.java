@@ -1,15 +1,15 @@
 package com.zfwear.jadeliquid.client;
 
 import com.zfwear.jadeliquid.JadeLiquidConfig;
-import com.zfwear.jadeliquid.glass.GlassRenderer;
-import com.zfwear.jadeliquid.glass.GlassStyle;
+import com.zfwear.jadeliquid.flow.FlowRenderer;
+import com.zfwear.jadeliquid.flow.FlowStyle;
 
 import snownee.jade.api.theme.Theme;
 import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.impl.theme.ThemeHelper;
 
 /**
- * 把当前 Jade 主题的三个框样式换成玻璃样式；玻璃不可用或被关掉时换回原样式。
+ * 把当前 Jade 主题的三个框样式换成流动面板；着色器不可用或被关掉时换回原样式。
  * 每帧检查一次，所以换主题、资源重载、Jade 更新之后都会自动重新挂接。
  */
 public final class ThemeHook {
@@ -21,24 +21,24 @@ public final class ThemeHook {
         if (theme == null) {
             return;
         }
-        boolean glass = JadeLiquidConfig.ENABLED.get() && GlassRenderer.available();
-        apply(theme, 0, glass);
-        apply(theme, 1, glass);
-        apply(theme, 2, glass);
+        boolean flow = JadeLiquidConfig.ENABLED.get() && FlowRenderer.available();
+        apply(theme, 0, flow);
+        apply(theme, 1, flow);
+        apply(theme, 2, flow);
     }
 
-    private static void apply(Theme theme, int slot, boolean glass) {
+    private static void apply(Theme theme, int slot, boolean flow) {
         BoxStyle current = slot == 0 ? theme.tooltipStyle : (slot == 1 ? theme.nestedBoxStyle : theme.viewGroupStyle);
-        if (glass) {
-            if (!(current instanceof GlassStyle)) {
-                GlassStyle.Kind kind = switch (slot) {
-                    case 0 -> GlassStyle.Kind.ROOT;
-                    case 1 -> GlassStyle.Kind.NESTED;
-                    default -> GlassStyle.Kind.VIEW_GROUP;
+        if (flow) {
+            if (!(current instanceof FlowStyle)) {
+                FlowStyle.Kind kind = switch (slot) {
+                    case 0 -> FlowStyle.Kind.ROOT;
+                    case 1 -> FlowStyle.Kind.NESTED;
+                    default -> FlowStyle.Kind.VIEW_GROUP;
                 };
-                set(theme, slot, new GlassStyle(current, kind));
+                set(theme, slot, new FlowStyle(current, kind));
             }
-        } else if (current instanceof GlassStyle style) {
+        } else if (current instanceof FlowStyle style) {
             set(theme, slot, style.original);
         }
     }
