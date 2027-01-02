@@ -21,6 +21,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $mcRoot 'libraries'))) {
 
 New-Item -ItemType Directory -Force -Path $classesDir, $distDir | Out-Null
 Get-ChildItem -LiteralPath $classesDir -Recurse -File -ErrorAction SilentlyContinue | Remove-Item -Force
+# 旧版本留下的空目录（例如已删除的包）也要清掉，否则会被打进 jar
+Get-ChildItem -LiteralPath $classesDir -Recurse -Directory -ErrorAction SilentlyContinue |
+    Sort-Object { $_.FullName.Length } -Descending |
+    Where-Object { (Get-ChildItem -LiteralPath $_.FullName -Force | Measure-Object).Count -eq 0 } |
+    ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
 
 # 1. Compile classpath: current instance's NeoForge universal + Minecraft client + all library jars + Jade.
 $neoDir = Get-ChildItem -LiteralPath (Join-Path $mcRoot 'libraries\net\neoforged\neoforge') -Directory | Sort-Object Name -Descending | Select-Object -First 1
