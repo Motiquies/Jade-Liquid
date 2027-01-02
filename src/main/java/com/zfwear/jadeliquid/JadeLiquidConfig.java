@@ -15,6 +15,7 @@ public final class JadeLiquidConfig {
     public static final ModConfigSpec.DoubleValue BAND;
     public static final ModConfigSpec.DoubleValue EDGE;
     public static final ModConfigSpec.DoubleValue RADIUS;
+    public static final ModConfigSpec.DoubleValue OPACITY;
 
     public static final ModConfigSpec.IntValue DELAY_MS;
     public static final ModConfigSpec.BooleanValue ENTRANCE;
@@ -46,7 +47,9 @@ public final class JadeLiquidConfig {
         EDGE = b.comment("描边流光强度（1 为标准）")
             .defineInRange("edge", 1.0D, 0.0D, 2.0D);
         RADIUS = b.comment("面板圆角半径（GUI 像素）")
-            .defineInRange("radius", 4.0D, 0.0D, 10.0D);
+            .defineInRange("radius", 2.0D, 0.0D, 8.0D);
+        OPACITY = b.comment("面板底面不透明度（越小越透明，1 为不透明）")
+            .defineInRange("opacity", 0.55D, 0.1D, 1.0D);
         b.pop();
 
         b.comment("延迟与出入场动效").push("motion");

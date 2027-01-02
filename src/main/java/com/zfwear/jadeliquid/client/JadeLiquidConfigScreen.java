@@ -23,7 +23,9 @@ public class JadeLiquidConfigScreen extends Screen {
     private static final int[] DELAYS = {0, 60, 120, 150, 180, 250, 400};
     private static final int[] SPEEDS = {40, 70, 110, 160, 220};
     private static final int[] PERCENTS = {0, 25, 50, 75, 100, 150};
-    private static final int[] RADII = {0, 1, 2, 3, 4, 5, 6, 8};
+    private static final int[] RADII = {0, 1, 2, 3, 4, 6};
+    private static final int[] OPACITIES = {20, 30, 40, 55, 70, 85, 100};
+    private static final int ROWS = 9;
 
     private static final Component ON = Component.literal("开");
     private static final Component OFF = Component.literal("关");
@@ -40,7 +42,7 @@ public class JadeLiquidConfigScreen extends Screen {
     }
 
     public float panelH() {
-        return HEADER + 8 * ROW_STEP + FOOTER;
+        return HEADER + ROWS * ROW_STEP + FOOTER;
     }
 
     public float panelX() {
@@ -116,6 +118,9 @@ public class JadeLiquidConfigScreen extends Screen {
         y += ROW_STEP;
         number(left, y, "面板圆角", RADII, " 像素",
             () -> JadeLiquidConfig.RADIUS.get(), v -> JadeLiquidConfig.RADIUS.set(v));
+        y += ROW_STEP;
+        number(left, y, "面板不透明度", OPACITIES, "%",
+            () -> JadeLiquidConfig.OPACITY.get() * 100.0D, v -> JadeLiquidConfig.OPACITY.set(v / 100.0D));
         y += ROW_STEP;
         toggle(left, y, "配置界面面板", () -> JadeLiquidConfig.GUI_PANEL.get(), v -> JadeLiquidConfig.GUI_PANEL.set(v));
         y += ROW_STEP;

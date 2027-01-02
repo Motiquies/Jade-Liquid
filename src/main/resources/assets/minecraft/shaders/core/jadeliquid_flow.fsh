@@ -79,5 +79,11 @@ void main() {
 
     col += vec3(Hover * 0.035);
 
-    fragColor = vec4(col, Alpha * inside);
+    // 底面按 Alpha 透明；光带、辉光与描边更实，透明面板上流动依然清楚
+    float a = Alpha;
+    a = min(1.0, a + clamp(band, 0.0, 0.85) * 0.35);
+    a = min(1.0, a + halo * 0.6);
+    a = mix(a, min(1.0, a + 0.45), ring);
+
+    fragColor = vec4(col, a * inside);
 }

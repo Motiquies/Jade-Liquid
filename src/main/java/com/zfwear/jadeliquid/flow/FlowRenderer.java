@@ -38,11 +38,11 @@ public final class FlowRenderer {
     /** 面板类别：决定不透明度、光带与流光强度。 */
     public enum Kind {
         /** Jade 的主信息栏：效果全开。 */
-        ROOT(0.95F, 1.0F, 1.0F),
+        ROOT(1.0F, 1.0F, 1.0F),
         /** 嵌套框与分组框：光带减半，流光很淡。 */
-        NESTED(0.90F, 0.55F, 0.30F),
+        NESTED(0.95F, 0.55F, 0.30F),
         /** Jade 配置界面里的大面板。 */
-        PANEL(0.97F, 0.85F, 0.70F);
+        PANEL(1.0F, 0.85F, 0.70F);
 
         final float opacity;
         final float band;
@@ -113,7 +113,7 @@ public final class FlowRenderer {
             set(shader, "PxScale", pxScale);
             set(shader, "Radius", JadeLiquidConfig.RADIUS.get().floatValue() * pxScale);
             set(shader, "Time", (float) (((System.nanoTime() - T0) / 1_000_000_000.0D) % 3600.0D));
-            set(shader, "Alpha", alpha * kind.opacity);
+            set(shader, "Alpha", alpha * kind.opacity * JadeLiquidConfig.OPACITY.get().floatValue());
             set(shader, "Hover", hover);
             set(shader, "Band", JadeLiquidConfig.BAND.get().floatValue() * kind.band);
             set(shader, "Edge", JadeLiquidConfig.EDGE.get().floatValue() * kind.edge);
