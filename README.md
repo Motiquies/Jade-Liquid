@@ -60,6 +60,7 @@ Jade 的补丁模组（前置：Jade）。把 Jade 的高亮信息悬浮窗换�
 | flow.edge | 1.0 | 描边流光强度，0~2 |
 | flow.radius | 2 | 面板圆角半径（GUI 像素），0~8 |
 | flow.opacity | 0.55 | 面板底面不透明度，越小越透明，0.1~1 |
+| flow.textShadow | false | 文字投影；面板透明时投影会透出来看成重影，所以默认关 |
 | motion.delayMs | 150 | 0~500，建议 120~180 |
 | motion.entrance / exit / crossfade | true | 入场 / 退场 / 交叉淡化 |
 | motion.adaptiveDelay | true | 自适应延迟 |

@@ -16,6 +16,7 @@ public final class JadeLiquidConfig {
     public static final ModConfigSpec.DoubleValue EDGE;
     public static final ModConfigSpec.DoubleValue RADIUS;
     public static final ModConfigSpec.DoubleValue OPACITY;
+    public static final ModConfigSpec.BooleanValue TEXT_SHADOW;
 
     public static final ModConfigSpec.IntValue DELAY_MS;
     public static final ModConfigSpec.BooleanValue ENTRANCE;
@@ -50,6 +51,8 @@ public final class JadeLiquidConfig {
             .defineInRange("radius", 2.0D, 0.0D, 8.0D);
         OPACITY = b.comment("面板底面不透明度（越小越透明，1 为不透明）")
             .defineInRange("opacity", 0.55D, 0.1D, 1.0D);
+        TEXT_SHADOW = b.comment("文字投影：面板透明时投影会透出来看成重影，默认关")
+            .define("textShadow", false);
         b.pop();
 
         b.comment("延迟与出入场动效").push("motion");

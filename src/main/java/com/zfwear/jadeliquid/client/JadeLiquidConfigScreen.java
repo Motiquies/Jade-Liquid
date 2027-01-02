@@ -141,6 +141,8 @@ public class JadeLiquidConfigScreen extends Screen {
         toggle(right, y, "流动进度条", () -> JadeLiquidConfig.LIQUID_PROGRESS.get(), v -> JadeLiquidConfig.LIQUID_PROGRESS.set(v));
         y += ROW_STEP;
         toggle(right, y, "流动血条", () -> JadeLiquidConfig.LIQUID_HEALTH.get(), v -> JadeLiquidConfig.LIQUID_HEALTH.set(v));
+        y += ROW_STEP;
+        toggle(right, y, "文字投影", () -> JadeLiquidConfig.TEXT_SHADOW.get(), v -> JadeLiquidConfig.TEXT_SHADOW.set(v));
 
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
             .bounds(this.width / 2 - 50, (int) (panelY() + panelH()) - 28, 100, 20)
